@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Novo Livro"
+             BackgroundColor="{StaticResource BackgroundLight}"
+             x:Class="P02.Views.LivroFormPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16" VerticalOptions="Center">
+            
+            <Label Text="Cadastro de Livro" 
+                   FontSize="24" 
+                   FontAttributes="Bold" 
+                   TextColor="{StaticResource Primary}" 
+                   HorizontalOptions="Center" 
+                   Margin="0,0,0,24"/>
+
+            <Frame Style="{StaticResource CardStyle}" Padding="20">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Título" TextColor="{StaticResource TextSecondary}" FontSize="12"/>
+                    <Entry Placeholder="Ex: Dom Casmurro" x:Name="NomeEntry" Style="{StaticResource InputStyle}"/>
+
+                    <Label Text="Autor" TextColor="{StaticResource TextSecondary}" FontSize="12"/>
+                    <Entry Placeholder="Ex: Machado de Assis" x:Name="AutorEntry" Style="{StaticResource InputStyle}"/>
+
+                    <Label Text="Email do Autor" TextColor="{StaticResource TextSecondary}" FontSize="12"/>
+                    <Entry Placeholder="Ex: contato@autor.com" x:Name="EmailEntry" Keyboard="Email" Style="{StaticResource InputStyle}"/>
+
+                    <Label Text="ISBN" TextColor="{StaticResource TextSecondary}" FontSize="12"/>
+                    <Entry Placeholder="Ex: 978-3-16-148410-0" x:Name="IsbnEntry" Keyboard="Numeric" Style="{StaticResource InputStyle}"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button Text="Salvar Livro" 
+                    Clicked="Salvar_Clicked" 
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Margin="0,16,0,0"/>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="P02.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:P02.Views"
+    Title="P02">
+
+    <TabBar>
+        <ShellContent
+            Title="Livros"
+            Icon="dotnet_bot.png"
+            ContentTemplate="{DataTemplate views:LivrosPage}"
+            Route="LivrosPage" />
+
+        <ShellContent
+            Title="Novo Livro"
+            Icon="dotnet_bot.png"
+            ContentTemplate="{DataTemplate views:LivroFormPage}"
+            Route="LivroFormPage" />
+
+        <ShellContent
+            Title="Localização"
+            Icon="dotnet_bot.png"
+            ContentTemplate="{DataTemplate views:LocalizacaoPage}"
+            Route="LocalizacaoPage" />
+
+        <ShellContent
+            Title="Créditos"
+            Icon="dotnet_bot.png"
+            ContentTemplate="{DataTemplate views:CreditosPage}"
+            Route="CreditosPage" />
+    </TabBar>
+</Shell>

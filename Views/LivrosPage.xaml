@@ -1,0 +1,54 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Meus Livros"
+             BackgroundColor="{StaticResource BackgroundLight}"
+             x:Class="P02.Views.LivrosPage">
+    
+    <CollectionView x:Name="ListaLivros" Margin="20">
+        <CollectionView.ItemTemplate>
+            <DataTemplate>
+                <Frame Style="{StaticResource CardStyle}">
+                    <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto, Auto">
+                        <VerticalStackLayout Grid.Column="0" Spacing="4">
+                            <Label Text="{Binding Nome}" 
+                                   FontSize="18" 
+                                   FontAttributes="Bold" 
+                                   TextColor="{StaticResource TextPrimary}" />
+                            <Label Text="{Binding Autor}" 
+                                   FontSize="14" 
+                                   TextColor="{StaticResource TextSecondary}" />
+                            <Label Text="{Binding ISBN}" 
+                                   FontSize="12" 
+                                   TextColor="{StaticResource TextSecondary}" 
+                                   FontAttributes="Italic"/>
+                        </VerticalStackLayout>
+
+                        <HorizontalStackLayout Grid.Column="1" Grid.RowSpan="3" VerticalOptions="Center" Spacing="10">
+                            <ImageButton Clicked="Editar_Clicked"
+                                         HeightRequest="24" WidthRequest="24"
+                                         Aspect="AspectFit">
+                                <ImageButton.Source>
+                                    <FontImageSource Glyph="&#x270E;" Color="{StaticResource Primary}" Size="24" FontFamily="OpenSansRegular"/>
+                                </ImageButton.Source>
+                            </ImageButton>
+                            <ImageButton Clicked="Excluir_Clicked"
+                                         HeightRequest="24" WidthRequest="24"
+                                         Aspect="AspectFit">
+                                <ImageButton.Source>
+                                    <FontImageSource Glyph="&#x1F5D1;" Color="{StaticResource Secondary}" Size="24" FontFamily="OpenSansRegular"/>
+                                </ImageButton.Source>
+                            </ImageButton>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Frame>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+        <CollectionView.EmptyView>
+            <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center">
+                <Label Text="Nenhum livro cadastrado." HorizontalOptions="Center" TextColor="{StaticResource TextSecondary}"/>
+                <Label Text="Vá até a aba 'Novo Livro' para adicionar." HorizontalOptions="Center" TextColor="{StaticResource TextSecondary}" FontSize="12"/>
+            </VerticalStackLayout>
+        </CollectionView.EmptyView>
+    </CollectionView>
+
+</ContentPage>
